@@ -145,6 +145,13 @@ export default function ProjectDetail() {
                   </a>
                 </span>
               )}
+              {project.add && (
+                <span className="flex items-center">
+                  <span className="text-[var(--navy)] mr-1">
+                    {project.add}
+                  </span>
+                </span>
+              )}
             </div>
           )}
 
@@ -173,12 +180,15 @@ export default function ProjectDetail() {
           </section>
         )}
 
-        {/* Contribution Section (Id added) */}
+        {/* Contribution Section */}
         {hasSections.contributions && (
           <section id="contributions" className="mb-10 scroll-mt-20">
             <h3 className="text-lg font-bold text-[var(--navy)] mb-4 border-b border-[var(--line)] pb-2">
-              What I contributed to the project
+              {project.understand
+                ? "What I Contributed & Technical Understanding"
+                : "What I Contributed"}
             </h3>
+
             <ul className="space-y-3 pt-2">
               {project.contributions.map((contribution, idx) => (
                 <li
@@ -231,7 +241,7 @@ export default function ProjectDetail() {
                     href="#contributions"
                     className="text-[var(--terracotta)] underline"
                   >
-                    What I contributed to the project
+                    what I contributed
                   </a>{" "}
                   above for my specific ownership and tasks.
                 </p>
